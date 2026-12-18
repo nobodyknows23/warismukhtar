@@ -3,16 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PORTFOLIO</title>
+    <title>Waris Mukhtar | Portfolio</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
     <header>
         <nav class="navbar">
-            <div class="nav-brand">Waris Mukhtar<span class="brand-dot">.</span></div>
-            <ul class="nav-menu">
+            <a href="#home" class="nav-brand">Waris Mukhtar<span class="brand-dot">.</span></a>
+            <button type="button" class="hamburger" aria-label="Toggle navigation" aria-controls="main-menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="main-menu">
                 <li><a href="#home" class="nav-link active">Home</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#skills" class="nav-link">Skills</a></li>
@@ -22,11 +26,6 @@
             </ul>
             <div class="nav-cta">
                 <a href="#contact" class="cta-btn">Let's Talk</a>
-            </div>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
             </div>
         </nav>
     </header>
@@ -38,9 +37,9 @@
                     <div class="home-text">
                         <h1 class="hero-title">I'm <span class="accent">WARIS MUKHTAR</span></h1>
                         <h2 class="hero-subtitle" id="rotating-profession">Developer</h2>
-                        <p class="hero-desc"><p>My name is Waris Mukhtar, also known as Darz. I am a Class 12 medical student focused on my academic growth while also pursuing my passion for technology. Alongside my studies, I work as a web developer and explore AI tools, digital systems, API development, and Telegram bot creation.</p>
+                        <div class="hero-desc"><p>My name is Waris Mukhtar, also known as Darz. I am a Class 12 medical student focused on my academic growth while also pursuing my passion for technology. Alongside my studies, I work as a web developer and explore AI tools, digital systems, API development, and Telegram bot creation.</p>
 
-<p>With hands-on experience in the digital world and automation tools, I continuously develop practical skills while maintaining discipline in my studies. I believe in consistency, self-motivation, and growing step by step in both the medical and technology fields.</p>
+<p>With hands-on experience in the digital world and automation tools, I continuously develop practical skills while maintaining discipline in my studies. I believe in consistency, self-motivation, and growing step by step in both the medical and technology fields.</p></div>
                         
                         <div class="hero-stats">
                             <div class="stat">
@@ -58,40 +57,41 @@
                         </div>
 
                         <div class="hero-actions">
-                            <button class="hire-btn primary">
+                            <a class="hire-btn primary" href="#contact">
                                 <span>Hire Me</span>
                                 <i class="fas fa-arrow-right"></i>
-                            </button>
-                            <button class="hire-btn secondary">
-                                <i class="fas fa-download"></i>
-                                <span>Download CV</span>
-                            </button>
+                            </a>
+                            <a class="hire-btn secondary" href="mailto:warismukhtar26@gmail.com?subject=CV%20request">
+                                <i class="fas fa-envelope"></i>
+                                <span>Request CV</span>
+                            </a>
                         </div>
 
 <div class="social-links">
 
-    <a href="https://wa.me/919103808782" target="_blank" aria-label="WhatsApp" class="social-icon whatsapp">
-        <i class="fab fa-whatsapp"></i>
+    <a href="https://wa.me/919103808782" target="_blank" rel="noopener" aria-label="WhatsApp" class="social-icon whatsapp">
+        <i class="fab fa-whatsapp"></i><span>WhatsApp</span>
     </a>
 
-    <a href="https://t.me/darwaris" target="_blank" aria-label="Telegram" class="social-icon telegram">
-        <i class="fab fa-telegram"></i>
+    <a href="https://t.me/darwaris" target="_blank" rel="noopener" aria-label="Telegram" class="social-icon telegram">
+        <i class="fab fa-telegram"></i><span>Telegram</span>
     </a>
 
-    <a href="https://github.com/darwaris" target="_blank" aria-label="GitHub" class="social-icon github">
-        <i class="fab fa-github"></i>
+    <a href="https://github.com/darwaris" target="_blank" rel="noopener" aria-label="GitHub" class="social-icon github">
+        <i class="fab fa-github"></i><span>GitHub</span>
     </a>
 
-    <a href="https://instagram.com/wariss__23" target="_blank" aria-label="Instagram" class="social-icon instagram">
-        <i class="fab fa-instagram"></i>
+    <a href="https://instagram.com/wariss__23" target="_blank" rel="noopener" aria-label="Instagram" class="social-icon instagram">
+        <i class="fab fa-instagram"></i><span>Instagram</span>
     </a>
 
-    <a href="https://snapchat.com/add/warisss_1" target="_blank" aria-label="Snapchat" class="social-icon snapchat">
-        <i class="fab fa-snapchat"></i>
+    <a href="https://snapchat.com/add/warisss_1" target="_blank" rel="noopener" aria-label="Snapchat" class="social-icon snapchat">
+        <i class="fab fa-snapchat"></i><span>Snapchat</span>
     </a>
 
 </div>
                     
+                    </div>
                     <div class="home-image">
                         <div class="image-container">
 <img src="images/waris.png" alt="Profile photo" class="profile-image">
@@ -118,7 +118,7 @@
                 <div class="about-content">
                     <div class="about-image">
                         <div class="image-wrapper">
-                            <img src="images/pic.jpg" alt="About Asep" class="about-img">
+                            <img src="images/pic.jpg" alt="Waris Mukhtar" class="about-img">
                             <div class="experience-badge">
                                 <span class="badge-number">2+</span>
                                 <span class="badge-text">Years<br>Experience</span>
@@ -137,6 +137,7 @@
 
 <p>My goal is to excel in the medical field while continuing to develop strong technical skills, creating a balanced path between science, technology, and continuous self-improvement.</p>
 
+                        </div>
                         <div class="about-highlights">
                             <div class="highlight">
                                 <i class="fas fa-graduation-cap"></i>
@@ -162,10 +163,10 @@
                         </div>
 
                         <div class="about-actions">
-                            <button class="about-btn">
-                                <span>Download CV</span>
-                                <i class="fas fa-download"></i>
-                            </button>
+                            <a class="about-btn" href="mailto:warismukhtar26@gmail.com?subject=CV%20request">
+                                <span>Request CV</span>
+                                <i class="fas fa-envelope"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -482,7 +483,7 @@
 
                     <h3>Safety & Awareness</h3>
 
-                    <p><p>I research digital scams and fraud patterns for educational purposes to promote cybersecurity awareness and safe internet practices.</p>
+                    <p>I research digital scams and fraud patterns for educational purposes to promote cybersecurity awareness and safe internet practices.</p>
                     <div class="service-features">
                         <span>Digital Research</span>
                         <span>Information Analysis</span>
@@ -536,23 +537,7 @@
 
                     <div class="project-image">
 
-                        <img src="images/Cleveroad.jpg" alt="Project 1">
-
-                        <div class="project-overlay">
-
-                            <div class="project-links">
-
-                                <a href="#" class="project-link">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-
-                                <a href="#" class="project-link">
-                                    <i class="fab fa-github"></i>
-                                </a>
-
-                            </div>
-
-                        </div>
+                        <img src="images/Cleveroad.jpg" alt="" loading="lazy">
 
                     </div>
 
@@ -581,23 +566,7 @@
 
                     <div class="project-image">
 
-                        <img src="images/Task manager app.jpg" alt="Project 2">
-
-                        <div class="project-overlay">
-
-                            <div class="project-links">
-
-                                <a href="#" class="project-link">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-
-                                <a href="#" class="project-link">
-                                    <i class="fab fa-github"></i>
-                                </a>
-
-                            </div>
-
-                        </div>
+                        <img src="images/Task manager app.jpg" alt="" loading="lazy">
 
                     </div>
 
@@ -626,23 +595,7 @@
 
                     <div class="project-image">
 
-                        <img src="images/Weather Forecast Dashboard.jpg" alt="Project 3">
-
-                        <div class="project-overlay">
-
-                            <div class="project-links">
-
-                                <a href="#" class="project-link">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-
-                                <a href="#" class="project-link">
-                                    <i class="fab fa-github"></i>
-                                </a>
-
-                            </div>
-
-                        </div>
+                        <img src="images/Weather Forecast Dashboard.jpg" alt="" loading="lazy">
 
                     </div>
 
@@ -671,23 +624,7 @@
 
                     <div class="project-image">
 
-                        <img src="images/zm.png" alt="Project 4">
-
-                        <div class="project-overlay">
-
-                            <div class="project-links">
-
-                                <a href="#" class="project-link">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-
-                                <a href="#" class="project-link">
-                                    <i class="fab fa-github"></i>
-                                </a>
-
-                            </div>
-
-                        </div>
+                        <a class="portfolio-preview" href="#home">Waris Mukhtar<span class="brand-dot">.</span></a>
 
                     </div>
 
@@ -715,23 +652,7 @@
 
                     <div class="project-image">
 
-                        <img src="images/WordPress dashboard design concept.jpg" alt="Project 5">
-
-                        <div class="project-overlay">
-
-                            <div class="project-links">
-
-                                <a href="#" class="project-link">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-
-                                <a href="#" class="project-link">
-                                    <i class="fab fa-github"></i>
-                                </a>
-
-                            </div>
-
-                        </div>
+                        <img src="images/WordPress dashboard design concept.jpg" alt="" loading="lazy">
 
                     </div>
 
@@ -759,23 +680,7 @@
 
                     <div class="project-image">
 
-                        <img src="images/Dashboard - Social Media Analytics.jpg" alt="Project 6">
-
-                        <div class="project-overlay">
-
-                            <div class="project-links">
-
-                                <a href="#" class="project-link">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-
-                                <a href="#" class="project-link">
-                                    <i class="fab fa-github"></i>
-                                </a>
-
-                            </div>
-
-                        </div>
+                        <img src="images/Dashboard - Social Media Analytics.jpg" alt="" loading="lazy">
 
                     </div>
 
@@ -873,7 +778,7 @@
 
                         <p>Ladoora Rafiabad, Baramulla Sopore 193201</p>
 
-                        <a href="https://maps.google.com" target="_blank">
+                        <a href="https://www.google.com/maps/search/?api=1&amp;query=Ladoora+Rafiabad+Baramulla" target="_blank" rel="noopener">
                         View on Map
                         </a>
 
@@ -895,7 +800,7 @@
 
                         <p>+91 9103808782</p>
 
-                        <a href="https://wa.me/919103808782" target="_blank">
+                        <a href="https://wa.me/919103808782" target="_blank" rel="noopener">
                         Send Message
                         </a>
 
@@ -913,19 +818,9 @@
 
                     <div class="form-group">
 
-                        <input type="text" name="name" required>
+                        <input type="text" name="name" id="contact-name" placeholder=" " required>
 
-                        <label>Your Name</label>
-
-                    </div>
-
-
-
-                    <div class="form-group">
-
-                        <input type="email" name="email" required>
-
-                        <label>Your Email</label>
+                        <label for="contact-name">Your Name</label>
 
                     </div>
 
@@ -933,9 +828,9 @@
 
                     <div class="form-group">
 
-                        <input type="text" name="subject" required>
+                        <input type="email" name="email" id="contact-email" placeholder=" " required>
 
-                        <label>Your Subject</label>
+                        <label for="contact-email">Your Email</label>
 
                     </div>
 
@@ -943,9 +838,19 @@
 
                     <div class="form-group">
 
-<textarea name="message" rows="5" required></textarea>
+                        <input type="text" name="subject" id="contact-subject" placeholder=" " required>
 
-                        <label>Your Message</label>
+                        <label for="contact-subject">Your Subject</label>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+<textarea name="message" id="contact-message" placeholder=" " rows="5" required></textarea>
+
+                        <label for="contact-message">Your Message</label>
 
                     </div>
 
@@ -975,3 +880,6 @@
     </div>
 
 </section>
+    </main>
+</body>
+</html>
