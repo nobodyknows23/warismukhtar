@@ -54,3 +54,45 @@ window.addEventListener('scroll', syncSection, { passive: true });
 window.addEventListener('resize', syncSection);
 window.addEventListener('pageshow', syncSection);
 syncSection();
+
+// Keep the complete heading available to screen readers and without JavaScript.
+const titleText = document.getElementById('typed-name');
+const film = document.getElementById('studio-film');
+const control = document.getElementById('motion');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+if (titleText && film && control) {
+    const fullName = titleText.textContent;
+    let typingTimer;
+    function stopTyping() {
+        clearInterval(typingTimer);
+        titleText.textContent = fullName;
+        titleText.parentElement.classList.remove('typing');
+    }
+    function playFilm() {
+        film.muted = true;
+        film.play().catch(() => { control.textContent = 'Play'; });
+    }
+    film.addEventListener('play', () => { control.textContent = 'Pause'; });
+    film.addEventListener('pause', () => { control.textContent = 'Play'; });
+    film.querySelector('source').addEventListener('error', () => {
+        control.hidden = true;
+    });
+    control.hidden = false;
+    control.addEventListener('click', () => film.paused ? playFilm() : film.pause());
+    if (!reducedMotion.matches) {
+        let letters = 1;
+        titleText.parentElement.classList.add('typing');
+        titleText.textContent = fullName[0];
+        typingTimer = setInterval(() => {
+            titleText.textContent = fullName.slice(0, ++letters);
+            if (letters >= fullName.length) stopTyping();
+        }, 95);
+        if (!navigator.connection?.saveData) playFilm();
+    }
+    reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) {
+            stopTyping();
+            film.pause();
+        }
+    });
+}

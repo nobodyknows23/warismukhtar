@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Waris Mukhtar | Web Developer &amp; Telegram Bot Developer</title>
+    <title>Waris Mukhtar | Portfolio</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=studio3">
+    <script src="script.js?v=studio3" defer></script>
 </head>
 <body>
     <header>
         <nav class="navbar">
-            <a href="#home" class="nav-brand">Waris Mukhtar<span class="brand-dot">.</span></a>
+            <a href="#home" class="nav-brand">DARZ<span class="brand-dot">.</span></a>
             <button type="button" class="hamburger" aria-label="Toggle navigation" aria-controls="main-menu" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
@@ -33,30 +33,33 @@
         <section id="home" class="home">
             <div class="container intro">
                 <div>
-                    <p class="eyebrow">Baramulla, Jammu &amp; Kashmir</p>
-                    <h1>Waris Mukhtar<span class="brand-dot">.</span></h1>
-                    <p class="role">Web developer &amp; Telegram bot developer</p>
-                    <p class="summary">I build tools that help students track their study habits and find files they’ve shared on Telegram.</p>
+                    <h1 aria-label="Waris Mukhtar"><span id="typed-name" aria-hidden="true">Waris Mukhtar</span><span class="brand-dot" aria-hidden="true">.</span></h1>
+                    <p class="summary">I build websites and Telegram bots that make everyday tasks easier, from organizing study materials to finding files in a crowded channel.</p>
                     <div class="actions">
                         <a href="#project" class="button primary">View projects <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
                         <a class="button download" href="Waris-Mukhtar-CV.pdf" download="Waris-Mukhtar-CV.pdf"><i class="fas fa-download" aria-hidden="true"></i>Download CV</a>
                     </div>
                     <div class="social-links">
-                        <a href="https://github.com/nobodyknows23"><i class="fab fa-github"></i> GitHub · @nobodyknows23</a>
-                        <a href="https://t.me/darwaris"><i class="fab fa-telegram"></i> Telegram · @darwaris</a>
-                        <a href="https://instagram.com/wariss__23"><i class="fab fa-instagram"></i> Instagram · @wariss__23</a>
-                        <a href="https://snapchat.com/add/warisss_1"><i class="fab fa-snapchat"></i> Snapchat · @warisss_1</a>
+                        <a href="https://github.com/nobodyknows23"><i class="fab fa-github"></i> GitHub</a>
+                        <a href="https://t.me/darwaris"><i class="fab fa-telegram"></i> Telegram</a>
+                        <a href="https://instagram.com/wariss__23"><i class="fab fa-instagram"></i> Instagram</a>
+                        <a href="https://snapchat.com/add/warisss_1"><i class="fab fa-snapchat"></i> Snapchat</a>
                     </div>
                 </div>
-                <img class="portrait" src="images/waris.png" alt="Waris Mukhtar">
+                <div class="studio">
+                    <video id="studio-film" muted loop playsinline preload="none" poster="images/studio.webp" aria-label="A small robot looks up from a DARZ laptop">
+                        <source src="images/studio.mp4" type="video/mp4">
+                    </video>
+                    <button type="button" id="motion" aria-controls="studio-film" hidden>Play</button>
+                </div>
             </div>
         </section>
         <section id="about">
             <div class="container about">
-                <h2>About me</h2>
+                <div><h2>About me</h2><img class="portrait" src="images/waris.png" loading="lazy" alt="Waris Mukhtar"></div>
                 <div>
-                    <p>I’m Waris, also known as Darz. I study science in the medical stream and build web apps in my spare time.</p>
-                    <p>My projects start with everyday questions. How can I keep my study materials and progress in one place? How can I find a document without scrolling through months of messages? Those questions led me to StudyOS and DarzDrive.</p>
+                    <p>I’m Waris Mukhtar, also known as Darz. I study science in the medical stream. Outside class, I build tools for students and online communities.</p>
+                    <p>I can build a personal portfolio, a business website, a landing page or a custom dashboard. I also connect websites to external services and build bots that handle routine tasks.</p>
                     <a class="button download" href="Waris-Mukhtar-CV.pdf" download="Waris-Mukhtar-CV.pdf"><i class="fas fa-download" aria-hidden="true"></i>Download CV</a>
                 </div>
             </div>
@@ -66,16 +69,28 @@
                 <h2>What I know</h2>
                 <div class="knowledge">
                     <article>
-                        <h3>Responsive websites</h3>
-                        <p>I design pages, forms and menus that work with both touchscreens and keyboards.</p>
+                        <h3>Website development</h3>
+                        <p>I build responsive portfolios, business sites and student portals that work on phones and desktops.</p>
                     </article>
                     <article>
-                        <h3>Telegram bots &amp; APIs</h3>
-                        <p>I connect bots to web services so they can handle files and automate repetitive tasks.</p>
+                        <h3>API integration</h3>
+                        <p>I connect apps to external services to retrieve data, send updates and keep records in sync.</p>
                     </article>
                     <article>
-                        <h3>Accounts &amp; storage</h3>
-                        <p>I build sign-in flows and organize files and records so people can search and retrieve them.</p>
+                        <h3>Bot development</h3>
+                        <p>I build Telegram bots that respond to commands, organize files and send notifications.</p>
+                    </article>
+                    <article>
+                        <h3>OSINT research</h3>
+                        <p>I compare publicly available records, websites and reports to check claims and document sources.</p>
+                    </article>
+                    <article>
+                        <h3>Dashboards</h3>
+                        <p>I turn activity data into progress summaries, searchable lists and leaderboards.</p>
+                    </article>
+                    <article>
+                        <h3>Accounts and storage</h3>
+                        <p>I add sign-in, file uploads and search so people can return to their saved work.</p>
                     </article>
                 </div>
             </div>
@@ -98,6 +113,14 @@
                             <h3>DarzDrive</h3>
                             <p>A personal cloud drive for files stored in a Telegram channel. Search past uploads, preview files, stream media or download what you need from a browser.</p>
                             <a href="https://github.com/nobodyknows23/darzdrive"><i class="fab fa-github"></i> DarzDrive on GitHub</a>
+                        </div>
+                    </article>
+                    <article>
+                        <img src="images/studio.webp" alt="The DARZ portfolio animation" loading="lazy">
+                        <div>
+                            <h3>Personal portfolio</h3>
+                            <p>This site brings my work, contact links and CV together. It features a custom 3D animation, a typewriter introduction and keyboard-friendly navigation.</p>
+                            <a href="https://github.com/nobodyknows23/warismukhtar"><i class="fab fa-github"></i> Portfolio on GitHub</a>
                         </div>
                     </article>
                 </div>
