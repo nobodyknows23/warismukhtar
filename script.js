@@ -54,34 +54,3 @@ window.addEventListener('scroll', syncSection, { passive: true });
 window.addEventListener('resize', syncSection);
 window.addEventListener('pageshow', syncSection);
 syncSection();
-
-const subtitle = document.getElementById('rotating-profession');
-const roles = ['Med Student', 'Web Developer', 'AI Expert', 'UI/UX Enthusiast', 'Problem Solver', 'Tech Innovator'];
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let timer;
-function animateRoles() {
-    clearTimeout(timer);
-    subtitle.textContent = 'Web Developer';
-    if (reduced.matches) return;
-
-    let role = 0;
-    let count = 0;
-    let deleting = false;
-    const cursor = document.createElement('span');
-    cursor.className = 'cursor';
-    cursor.textContent = '|';
-    function type() {
-        const name = roles[role];
-        count += deleting ? -1 : 1;
-        subtitle.replaceChildren(name.slice(0, count), cursor);
-        if (count === name.length) deleting = true;
-        if (count === 0) {
-            deleting = false;
-            role = (role + 1) % roles.length;
-        }
-        timer = setTimeout(type, count === name.length ? 2000 : deleting ? 65 : 110);
-    }
-    type();
-}
-reduced.addEventListener('change', animateRoles);
-animateRoles();
