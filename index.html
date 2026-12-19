@@ -216,5 +216,29 @@
     </div>
 </section>
     </main>
+    <footer style="padding:1.25rem;text-align:center;color:#bbb;font-size:.8rem">
+        Visit counts include device type and approximate country. We keep monthly statistics for up to 12 months.
+    </footer>
+    <script>
+    // A blocked or unavailable counter must never interrupt the portfolio.
+    window.addEventListener('load', function () {
+        if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+        function countVisit() {
+            if (document.visibilityState !== 'visible') return;
+            document.removeEventListener('visibilitychange', countVisit);
+            try {
+                var last = Number(sessionStorage.getItem('darz-last-visit'));
+                sessionStorage.setItem('darz-last-visit', String(Date.now()));
+                if (Date.now() - last < 1800000) return;
+                fetch('https://darzz-visitor-stats.vercel.app/api/visits', {
+                    method: 'POST', body: 'visit', credentials: 'omit',
+                    referrerPolicy: 'no-referrer', keepalive: true
+                }).catch(function () {});
+            } catch (_) {}
+        }
+        document.addEventListener('visibilitychange', countVisit);
+        countVisit();
+    }, {once:true});
+    </script>
 </body>
 </html>
