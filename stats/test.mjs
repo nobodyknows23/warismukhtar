@@ -12,7 +12,7 @@ assert.deepEqual(mod.recent({'2001-01':{}}),{});
 process.env.INITIAL_HASH=await mod.hash('test-pass');
 async function send(body,origin='https://darzz.in'){
  let res={code:200,setHeader(){},status(n){this.code=n;return this},json(x){this.data=x},end(){}};
- await mod.default({body,method:'POST',headers:{origin,'content-type':'application/json','x-vercel-ip-country':'IN','user-agent':'Mobile'}},res);
+ await mod.default({body,method:'POST',headers:{origin,'content-type':'application/json','x-vercel-ip-country':'IN','user-agent':'Mobile','x-vercel-ip-country-region':'JK','x-forwarded-for':'192.0.2.1'}},res);
  return res;
 }
 assert.equal((await send({action:'stats'})).code,401);
@@ -23,6 +23,11 @@ const login=password=>send({action:'login',password});
 const {token}=(await login('test-pass')).data;
 let m=Object.values((await send({action:'stats',token})).data)[0];
 assert.equal(m.total,2);assert.equal(m.devices.Mobile,2);assert.equal(m.countries.IN,2);
+assert.deepEqual(m.regions,{});
+for (let i=0;i<3;i++) await send('visit');
+const report=(await send({action:'stats',token})).data;
+assert.deepEqual(Object.values(report)[0].regions,{'IN-JK':5});
+assert.ok(!JSON.stringify(report).includes('192.0.2.1'));
 assert.equal((await send({action:'change',password:'newpassword123',token})).code,200);
 assert.equal((await send({action:'stats',token})).code,401);
 assert.equal((await login('test-pass')).code,401);

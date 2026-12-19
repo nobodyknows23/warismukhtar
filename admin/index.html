@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://darzz-visitor-stats.vercel.app; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Visitor dashboard · DARZ</title>
 <link rel="stylesheet" href="/admin/panel.css">
-<script defer src="/admin/panel.js"></script></head>
+<script defer src="/admin/panel.js?v=2"></script></head>
 <body>
 <header><a href="/">DARZ<span>.</span></a><small>PRIVATE ANALYTICS</small></header>
 <main>
@@ -27,6 +27,9 @@
 <div class="card"><h2>Last 12 months</h2><div class="chart" id="months"></div></div>
 <div class="line"><h2>Visit details</h2><select id="period" aria-label="Breakdown month"></select></div>
 <div class="grid"><article class="card"><h3>Devices</h3><div id="devices"></div></article><article class="card"><h3>Countries · estimated</h3><div id="countries"></div></article></div>
+<article class="card"><h3>Regions · estimated</h3>
+<p>Only regions with at least five visits in the selected month appear here. Mobile networks and VPNs can affect location estimates.</p>
+<div id="regions"></div></article>
 <details class="card"><summary>Change password</summary>
 <form id="change"><label for="newpass">New password · 12 characters minimum</label>
 <input type="password" autocomplete="new-password" id="newpass" minlength="12" maxlength="128" required>

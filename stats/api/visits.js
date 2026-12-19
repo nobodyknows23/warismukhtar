@@ -47,8 +47,8 @@ export default async function handler(req,res) {
   res.setHeader('Vary','Origin');
   try {
     if (req.method==='GET') {
-      await read(countFile);
-      return res.status(process.env.INITIAL_HASH?200:503).json({ready:!!process.env.INITIAL_HASH});
+      const ready = Boolean(process.env.INITIAL_HASH && process.env.BLOB_READ_WRITE_TOKEN);
+      return res.status(ready ? 200 : 503).json({ready});
     }
     if (!origins.has(req.headers.origin)) return res.status(403).end();
     res.setHeader('Access-Control-Allow-Origin',req.headers.origin);
@@ -62,11 +62,18 @@ export default async function handler(req,res) {
       const month = iso.slice(0,7), hour=iso.slice(0,13);
       const code=req.headers['x-vercel-ip-country'];
       const country=/^[A-Z]{2}$/.test(code||'')?code:'Unknown';
+      const region=req.headers['x-vercel-ip-country-region'];
+      const area=country!=='Unknown' && typeof region==='string' && /^[A-Z0-9]{1,3}$/.test(region)
+        ? country+'-'+region : null;
       const ua=req.headers['user-agent']||'';
       const device=/iPad|Tablet|Android(?!.*Mobile)/i.test(ua)?'Tablet':/Mobile|iPhone/i.test(ua)?'Mobile':'Desktop';
       await update(countFile, data=>{
         const m=data[month]??={total:0,hours:{},countries:{},devices:{}};
         m.total++;
+        if (area) {
+          m.regions ??= {};
+          m.regions[area]=(m.regions[area]||0)+1;
+        }
         for (const [group,key] of [[m.hours,hour],[m.countries,country],[m.devices,device]]) group[key]=(group[key]||0)+1;
         recent(data);
         return {};
@@ -77,7 +84,12 @@ export default async function handler(req,res) {
     const {action,password,token}=req.body||{};
     if (action==='stats') {
       if (!ok((await read(authFile)).data,token)) return res.status(401).end();
-      return res.json(recent((await read(countFile)).data));
+      const stats=recent((await read(countFile)).data);
+      // Omit sparse groups before returning any data to the dashboard.
+      for (const month of Object.values(stats)) {
+        month.regions=Object.fromEntries(Object.entries(month.regions||{}).filter(([,n])=>n>=5));
+      }
+      return res.json(stats);
     }
     if (!['login','change','logout'].includes(action)) return res.status(400).end();
     if(action!=='logout' && (typeof password!=='string'||password.length>128||!password||(action==='change'&&password.length<12))) return res.status(400).end();

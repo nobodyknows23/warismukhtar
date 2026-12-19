@@ -9,7 +9,7 @@ function reset(message) {
   data=null;
   el('dashboard').hidden=true;
   el('login').hidden=false;
-  for(const id of ['totals','months','hours','devices','countries','period']) el(id).replaceChildren();
+  for(const id of ['totals','months','hours','devices','countries','regions','period']) el(id).replaceChildren();
   el('hourNote').textContent='';
   el('change').reset();
   el('login').reset();
@@ -53,16 +53,31 @@ function renderHours(){
   bars('hours',values);
   el('hourNote').textContent=values.reduce((sum,v)=>sum+v[1],0)+' visits · 00–23 IST';
 }
+const india={
+  AN:'Andaman and Nicobar Islands',AP:'Andhra Pradesh',AR:'Arunachal Pradesh',AS:'Assam',
+  BR:'Bihar',CH:'Chandigarh',CT:'Chhattisgarh',CG:'Chhattisgarh',DL:'Delhi',
+  DH:'Dadra and Nagar Haveli and Daman and Diu',GA:'Goa',GJ:'Gujarat',HR:'Haryana',
+  HP:'Himachal Pradesh',JK:'Jammu and Kashmir',JH:'Jharkhand',KA:'Karnataka',KL:'Kerala',
+  LA:'Ladakh',LD:'Lakshadweep',MP:'Madhya Pradesh',MH:'Maharashtra',MN:'Manipur',
+  ML:'Meghalaya',MZ:'Mizoram',NL:'Nagaland',OD:'Odisha',OR:'Odisha',PY:'Puducherry',
+  PB:'Punjab',RJ:'Rajasthan',SK:'Sikkim',TN:'Tamil Nadu',TG:'Telangana',TS:'Telangana',
+  TR:'Tripura',UP:'Uttar Pradesh',UT:'Uttarakhand',UK:'Uttarakhand',WB:'West Bengal'
+};
 function details(){
   const month=data[el('period').value];
-  for(const id of ['devices','countries']){
+  for(const id of ['devices','countries','regions']){
     const items=Object.entries(month?.[id]||{}).sort((a,b)=>b[1]-a[1]);
     el(id).replaceChildren();
-    if(!items.length) el(id).append(node('p','No visits recorded.'));
+    if(!items.length) el(id).append(node('p',id==='regions'?'No regions meet the threshold yet.':'No visits recorded.'));
     for(const [key,count] of items){
       const row=node('div',undefined,'row');
       let label=key;
       if(id==='countries'&&key!=='Unknown'&&Intl.DisplayNames) label=new Intl.DisplayNames(['en'],{type:'region'}).of(key);
+      if(id==='regions'){
+        const [country,region]=key.split('-');
+        if(country==='IN' && india[region]) label=india[region]+', India';
+        else if(Intl.DisplayNames) label=new Intl.DisplayNames(['en'],{type:'region'}).of(country)+' · '+region;
+      }
       row.append(node('div',label),node('b',count));
       el(id).append(row);
     }
