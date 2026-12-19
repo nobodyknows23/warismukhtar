@@ -5,9 +5,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://darzz-visitor-stats.vercel.app; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="preconnect" href="https://darzz-visitor-stats.vercel.app" crossorigin>
 <title>Visitor dashboard · DARZ</title>
-<link rel="stylesheet" href="/admin/panel.css">
-<script defer src="/admin/panel.js?v=2"></script></head>
+<link rel="stylesheet" href="/admin/panel.css?v=3">
+<script defer src="/admin/panel.js?v=3"></script></head>
 <body>
 <header><a href="/">DARZ<span>.</span></a><small>PRIVATE ANALYTICS</small></header>
 <main>
@@ -20,10 +21,13 @@
 <button>Sign in →</button>
 </form>
 <section hidden id="dashboard">
-<div class="line"><h1>Visits</h1><div class="tools"><button id="reload">Refresh</button><button class="alt" id="exit">Sign out</button></div></div>
-<p>India time · Visits are counted once per tab after 30 minutes of inactivity. They are estimates, not unique people.</p>
+<div class="line"><h1>Traffic overview</h1><div class="tools"><button id="reload">Refresh</button><button class="alt" id="exit">Sign out</button></div></div>
+<p>India time · A new tab or a 30-minute gap between page loads starts a visit.</p>
 <div class="grid" id="totals"></div>
+<p id="coverage"></p>
+<div class="card"><h2>Last 7 days</h2><div class="chart" id="days"></div></div>
 <div class="card"><div class="line"><h2>Hourly visits</h2><input aria-label="Day" type="date" id="day"></div><div class="chart" id="hours"></div><p id="hourNote"></p></div>
+<div class="card"><h2>Weekly visits</h2><p>Week starting Monday · current week in progress</p><div class="chart" id="weeks"></div></div>
 <div class="card"><h2>Last 12 months</h2><div class="chart" id="months"></div></div>
 <div class="line"><h2>Visit details</h2><select id="period" aria-label="Breakdown month"></select></div>
 <div class="grid"><article class="card"><h3>Devices</h3><div id="devices"></div></article><article class="card"><h3>Countries · estimated</h3><div id="countries"></div></article></div>

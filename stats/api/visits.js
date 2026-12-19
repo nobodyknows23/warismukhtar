@@ -36,8 +36,26 @@ const origins = new Set(['https://darzz.in','https://www.darzz.in','https://wari
 function recent(data) {
   const now=new Date(Date.now()+19800000);
   const start=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-11,1)).toISOString().slice(0,7);
-  for (const key of Object.keys(data)) if(key<start) delete data[key];
+  for (const key of Object.keys(data)) if(key!=="summary" && key<start) delete data[key];
   return data;
+}
+function totals(data) {
+  if(data.summary) return data.summary;
+  const months=Object.values(data);
+  return {
+    visits:months.reduce((sum,m)=>sum+m.total,0),
+    firstHour:months.flatMap(m=>Object.keys(m.hours)).sort()[0]||null,
+    browsers:0, browserStart:null
+  };
+}
+async function report() {
+  const data=(await read(countFile)).data;
+  const summary=totals(data);
+  delete data.summary;
+  for (const month of Object.values(recent(data))) {
+    month.regions=Object.fromEntries(Object.entries(month.regions||{}).filter(([,n])=>n>=5));
+  }
+  return {months:data,summary,now:Date.now()};
 }
 const authFile='security.json', countFile='visits.json';
 const ok = (a,t) => a.expires>Date.now() && typeof t==='string' && digest(t)===a.session;
@@ -54,9 +72,10 @@ export default async function handler(req,res) {
     res.setHeader('Access-Control-Allow-Origin',req.headers.origin);
     res.setHeader('Access-Control-Allow-Headers','Content-Type');
     res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS');
+    res.setHeader('Access-Control-Max-Age','3600');
     if (req.method==='OPTIONS') return res.status(204).end();
     if (req.method!=='POST') return res.status(405).end();
-    if (req.body==='visit') {
+    if (['visit','first','return'].includes(req.body)) {
       if (/bot|spider|crawler|preview/i.test(req.headers['user-agent']||'')) return res.status(204).end();
       const iso = new Date(Date.now()+19800000).toISOString();
       const month = iso.slice(0,7), hour=iso.slice(0,13);
@@ -68,6 +87,11 @@ export default async function handler(req,res) {
       const ua=req.headers['user-agent']||'';
       const device=/iPad|Tablet|Android(?!.*Mobile)/i.test(ua)?'Tablet':/Mobile|iPhone/i.test(ua)?'Mobile':'Desktop';
       await update(countFile, data=>{
+        const summary=data.summary=totals(data);
+        summary.firstHour??=hour;
+        summary.visits++;
+        if(req.body!=='visit') summary.browserStart??=hour;
+        if(req.body==='first') summary.browsers++;
         const m=data[month]??={total:0,hours:{},countries:{},devices:{}};
         m.total++;
         if (area) {
@@ -83,13 +107,11 @@ export default async function handler(req,res) {
     if (!req.headers['content-type']?.startsWith('application/json')) return res.status(400).end();
     const {action,password,token}=req.body||{};
     if (action==='stats') {
-      if (!ok((await read(authFile)).data,token)) return res.status(401).end();
-      const stats=recent((await read(countFile)).data);
-      // Omit sparse groups before returning any data to the dashboard.
-      for (const month of Object.values(stats)) {
-        month.regions=Object.fromEntries(Object.entries(month.regions||{}).filter(([,n])=>n>=5));
-      }
-      return res.json(stats);
+      if(typeof token!=='string'||token.length!==64) return res.status(401).end();
+      const a=(await read(authFile)).data;
+      if (!ok(a,token)) return res.status(401).end();
+      const stats=await report();
+      return res.json(req.body.version===2?{...stats,expires:a.expires}:stats.months);
     }
     if (!['login','change','logout'].includes(action)) return res.status(400).end();
     if(action!=='logout' && (typeof password!=='string'||password.length>128||!password||(action==='change'&&password.length<12))) return res.status(400).end();
@@ -107,7 +129,7 @@ export default async function handler(req,res) {
         const session=random();
         a.session=digest(session);
         a.expires=Date.now()+3600000;
-        return {token:session};
+        return {token:session,expires:a.expires};
       }
       if (!ok(a,token)) return denied;
       if(action==='change') a.hash=await hash(password);
@@ -116,6 +138,10 @@ export default async function handler(req,res) {
       return {};
     });
     if(result.status) return res.status(result.status).end();
+    if(action==='login' && req.body.version===2) {
+      const stats=await report();
+      return res.json({...result,...stats});
+    }
     return res.json(result);
   } catch(e) {
     console.error('Analytics unavailable',e.name);

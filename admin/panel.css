@@ -31,3 +31,22 @@ strong{display:block;font-size:2rem}
 .row{border-bottom:1px solid var(--line);padding:.6rem 0}
 #change{max-width:420px}
 @media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.grid:has(article){grid-template-columns:1fr}.card small{letter-spacing:.05em}.tools{gap:.35rem}button{padding:.65rem}}
+:root{accent-color:var(--gold)}
+*{-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}
+button:active,summary:active,a:active{filter:brightness(.84)}
+button:disabled{opacity:.65;cursor:progress}
+input:focus{border-color:var(--gold)}
+::selection{background:#644922;color:white}
+#totals{grid-template-columns:repeat(3,minmax(0,1fr))}
+#totals .card:first-child{background:linear-gradient(135deg,#31291f,#1e1b17);border-color:#82643c}
+#totals strong{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.chart{background:repeating-linear-gradient(0deg,transparent 0 39px,#ffffff0b 39px 40px);font-variant-numeric:tabular-nums;scrollbar-color:#806444 #222}
+.bar{min-width:max-content;justify-content:flex-end;padding:0 2px}
+.bar i{min-width:9px;max-width:52px}
+.bar.current i{background:#ffdfa6}
+.bar.current div{color:#ffdfa6;font-weight:700}
+.bar:hover i{filter:brightness(1.25)}
+.bar.missing{opacity:.55}
+#days .bar{min-width:29px;text-align:center;white-space:pre-line}
+@media(max-width:640px){#totals{grid-template-columns:repeat(2,minmax(0,1fr))}.chart{gap:3px}.bar{font-size:.72rem}}

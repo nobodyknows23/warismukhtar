@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Waris Mukhtar | Portfolio</title>
-    <link rel="stylesheet" href="style.css?v=fast1">
+    <link rel="stylesheet" href="style.css?v=fast2">
     <link rel="preload" as="image" href="images/studio.webp" fetchpriority="high">
     <script src="script.js?v=fast1" defer></script>
 </head>
@@ -217,7 +217,7 @@
 </section>
     </main>
     <footer style="padding:1.25rem;text-align:center;color:#bbb;font-size:.8rem">
-        Visit counts include device type and approximate country and region. We keep aggregate statistics for up to 12 months.
+        We use browser storage to estimate visitor counts. We keep overall totals and up to 12 months of visit trends by device and approximate region.
     </footer>
     <script>
     // A blocked or unavailable counter must never interrupt the portfolio.
@@ -228,11 +228,19 @@
             document.removeEventListener('visibilitychange', countVisit);
             try {
                 var last = Number(sessionStorage.getItem('darz-last-visit'));
-                sessionStorage.setItem('darz-last-visit', String(Date.now()));
-                if (Date.now() - last < 1800000) return;
+                if (last && Date.now() - last < 1800000) {
+                    sessionStorage.setItem('darz-last-visit', String(Date.now()));
+                    return;
+                }
+                var kind = 'visit';
+                try { kind = localStorage.getItem('darz-seen') ? 'return' : 'first'; } catch (_) {}
                 fetch('https://darzz-visitor-stats.vercel.app/api/visits', {
-                    method: 'POST', body: 'visit', credentials: 'omit',
+                    method: 'POST', body: kind, credentials: 'omit',
                     referrerPolicy: 'no-referrer', keepalive: true
+                }).then(function (response) {
+                    if (response.status !== 204) return;
+                    sessionStorage.setItem('darz-last-visit', String(Date.now()));
+                    if (kind === 'first') localStorage.setItem('darz-seen', '1');
                 }).catch(function () {});
             } catch (_) {}
         }
