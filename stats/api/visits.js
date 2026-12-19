@@ -94,6 +94,11 @@ export default async function handler(req,res) {
         if(req.body==='first') summary.browsers++;
         const m=data[month]??={total:0,hours:{},countries:{},devices:{}};
         m.total++;
+        // Sparse minute counts only, with no link to devices, IPs or countries.
+        m.minutes??={};
+        const bucket=m.minutes[hour]??={};
+        const minute=iso.slice(14,16);
+        bucket[minute]=(bucket[minute]||0)+1;
         if (area) {
           m.regions ??= {};
           m.regions[area]=(m.regions[area]||0)+1;

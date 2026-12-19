@@ -17,6 +17,7 @@ let token, data, expiry;
 function reset(message) {
   clearTimeout(expiry);
   remember(null);
+  clearDetail();
   token=null;
   data=null;
   el('dashboard').hidden=true;
@@ -46,16 +47,102 @@ function node(tag,text,cls) {
   if(cls)n.className=cls;
   return n;
 }
+function openDetail(title,total,note,rows=[],back=null) {
+  const dialog=el('inspector');
+  const body=el('breakdown');
+  el('detailTitle').textContent=title;
+  el('detailCount').textContent=total;
+  el('detailNote').textContent=note;
+  const prev=el('previous');
+  prev.hidden=!back;
+  prev.onclick=back;
+  body.replaceChildren();
+  for(const [label,n,go] of rows){
+    const row=node(go?'button':'div',undefined,'row');
+    row.append(node('span',label),node('b',n+(go?'  ›':'')));
+    if(go)row.onclick=go;
+    body.append(row);
+  }
+  if(!dialog.open)dialog.showModal();
+  body.scrollTop=0;
+  el('detailTitle').focus();
+}
+function clearDetail(){
+  const dialog=el('inspector');
+  if(dialog.open)dialog.close();
+  el('previous').onclick=null;
+  for(const key of ['detailTitle','detailCount','detailNote','breakdown'])el(key).replaceChildren();
+}
+el('dismiss').onclick=clearDetail;
+el('inspector').addEventListener('cancel',clearDetail);
+const visits=n=>n.toLocaleString('en-IN')+(n===1?' visit':' visits');
+function dateLabel(day){
+  return new Date(day+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+}
+function hourDetail(hour,back){
+  const m=data[hour.slice(0,7)];
+  const total=m?.hours[hour]||0;
+  const minutes=Object.entries(m?.minutes?.[hour]||{}).sort(([a],[b])=>a.localeCompare(b));
+  const older=total-minutes.reduce((sum,[,n])=>sum+n,0);
+  const rows=minutes.map(([min,n])=>[hour.slice(11)+':'+min+' IST',visits(n)]);
+  if(older>0)rows.push(['Minute unavailable',visits(older)]);
+  const end=hour===now.slice(0,13)?now.slice(11,16):hour.slice(11)+':59';
+  openDetail(dateLabel(hour.slice(0,10)),visits(total),
+    hour.slice(11)+':00 – '+end+' IST · '+(total?'Grouped by the minute the server received each visit.':'No visits recorded in this hour.'),rows,back);
+}
+function rangeDetail(title,total,from,to,back,level='days'){
+  const single=level==='hours';
+  const again=()=>rangeDetail(title,total,from,to,back,level);
+  const grouped={};
+  for(const m of Object.values(data)){
+    for(const [hour,n] of Object.entries(m.hours)){
+      const d=hour.slice(0,10);
+      if(d<from||d>to)continue;
+      const key=single?hour:d;
+      grouped[key]=(grouped[key]||0)+n;
+    }
+  }
+  const rows=Object.entries(grouped).sort(([a],[b])=>b.localeCompare(a)).map(([key,n])=>
+    single?[key.slice(11)+':00 IST',visits(n),()=>hourDetail(key,again)]:
+    [dateLabel(key),visits(n),()=>rangeDetail(dateLabel(key),n,key,key,again,'hours')]);
+  const range=single?'':dateLabel(from)+' – '+dateLabel(to)+' · ';
+  openDetail(title,visits(total),range+(rows.length?'Select an active '+(single?'hour':'day')+' for details. Times in IST.':'No visits recorded.'),rows,back);
+}
+function monthDetail(month,back){
+  const first=month+'-01';
+  const last=new Date(Date.UTC(+month.slice(0,4),+month.slice(5),0)).toISOString().slice(0,10);
+  const title=new Date(first+'T00:00:00Z').toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
+  rangeDetail(title,data[month]?.total||0,first,last<now.slice(0,10)?last:now.slice(0,10),back);
+}
+function overview(summary,visitor){
+  if(visitor){
+    openDetail('Estimated visitors',summary.browserStart?summary.browsers+' browsers':'No data yet',
+      summary.browserStart?'First-seen browsers since '+dateLabel(summary.browserStart.slice(0,10))+'. A browser is counted again if its storage is cleared. Individual identities and visit times are not linked to this estimate.':'No eligible browser has been recorded.');
+    return;
+  }
+  const rows=Object.keys(data).sort().reverse().map(key=>[key,visits(data[key].total),()=>monthDetail(key,()=>overview(summary,false))]);
+  openDetail('Total visits',visits(summary.visits),'Select a month to explore its days and hours. Details cover up to 12 months.',rows);
+}
+
 function bars(id,values) {
   const max=Math.max(1,...values.map(v=>v[1]||0));
   const chart=el(id);
   let current;
-  chart.replaceChildren(...values.map(([label,count,active])=>{
-    const col=node('div',undefined,'bar'),bar=node('i');
-    if(count===null)col.classList.add('missing');
+  chart.replaceChildren(...values.map(([label,count,active,from,to])=>{
+    const col=node('button',undefined,'bar'),bar=node('i');
+    if(count===null){
+      col.disabled=true;
+      col.classList.add('missing');
+    } else {
+      col.onclick=()=>{
+        if(id==='hours')hourDetail(from);
+        else if(id==='months')monthDetail(from);
+        else rangeDetail(id==='days'?dateLabel(from):'Week of '+dateLabel(from),count,from,to,null,id==='days'?'hours':'days');
+      };
+    }
     if(active){current=col;col.classList.add('current');}
     bar.style.height=(count?120*count/max:0)+'px';
-    col.append(node('b',count===null?'—':count),bar,node('div',label));
+    col.append(node('b',count===null?'—':count),bar,node('span',label));
     return col;
   }));
   if(current)chart.scrollLeft=current.offsetLeft-chart.offsetLeft-chart.clientWidth*.65;
@@ -68,7 +155,7 @@ function renderHours(){
   const values=Array.from({length:24},(_,i)=>{
     const label=String(i).padStart(2,'0'),hour=day+'T'+label;
     const available=startHour && hour>=startHour && hour<=now.slice(0,13);
-    return [label,available?(counts[hour]||0):null,hour===now.slice(0,13)];
+    return [label,available?(counts[hour]||0):null,hour===now.slice(0,13),hour];
   });
   bars('hours',values);
   el('hourNote').textContent=values.some(v=>v[1]!==null)?
@@ -91,10 +178,10 @@ function trends(months,iso,first){
     return n;
   }
   const monday=-((base.getUTCDay()+6)%7);
-  const days=Array.from({length:7},(_,i)=>[fmt(dateAt(i-6)).replace(' ','\n'),sum(i-6,i-6),i===6]);
+  const days=Array.from({length:7},(_,i)=>[fmt(dateAt(i-6)).replace(' ','\n'),sum(i-6,i-6),i===6,dateAt(i-6),dateAt(i-6)]);
   const weeks=Array.from({length:8},(_,i)=>{
     const d=monday+7*(i-7);
-    return [fmt(dateAt(d)),sum(d,Math.min(d+6,0)),i===7];
+    return [fmt(dateAt(d)),sum(d,Math.min(d+6,0)),i===7,dateAt(d),dateAt(Math.min(d+6,0))];
   });
   return {days,weeks,week:sum(monday,0),today:sum(0,0)};
 }
@@ -115,7 +202,7 @@ function details(){
     el(id).replaceChildren();
     if(!items.length) el(id).append(node('p',id==='regions'?'No regions meet the threshold yet.':'No visits recorded.'));
     for(const [key,count] of items){
-      const row=node('div',undefined,'row');
+      const row=node('button',undefined,'row');
       let label=key;
       if(id==='countries'&&key!=='Unknown'&&Intl.DisplayNames) label=new Intl.DisplayNames(['en'],{type:'region'}).of(key);
       if(id==='regions'){
@@ -123,7 +210,8 @@ function details(){
         if(country==='IN' && india[region]) label=india[region]+', India';
         else if(Intl.DisplayNames) label=new Intl.DisplayNames(['en'],{type:'region'}).of(country)+' · '+region;
       }
-      row.append(node('div',label),node('b',count));
+      row.append(node('span',label),node('b',count+'  ›'));
+      row.onclick=()=>openDetail(label,visits(count),el('period').value+' · '+(100*count/month.total).toFixed(1)+'% of monthly visits. This category is counted separately from visit times.');
       el(id).append(row);
     }
   }
@@ -152,11 +240,18 @@ async function refresh(initial){
     const label=date.toLocaleString('en-IN',{month:'short',year:'2-digit',timeZone:'UTC'});
 
     if(startHour && key>=startHour.slice(0,7))el('period').prepend(new Option(label,key));
-    return [label,startHour && key>=startHour.slice(0,7)?count:null,key===month];
+    return [label,startHour && key>=startHour.slice(0,7)?count:null,key===month,key];
   });
   el('period').value=data[previous]?previous:month;
   el('totals').replaceChildren(...Object.entries(cards).map(([title,value])=>{
-    const box=node('div',undefined,'card');
+    const box=node('button',undefined,'card');
+    box.onclick=()=>{
+      if(title.startsWith('Total'))overview(summary,title.startsWith('Total visitors'));
+      else if(title==='This hour')hourDetail(now.slice(0,13));
+      else if(title==='Today')rangeDetail(dateLabel(day),value,day,day,null,'hours');
+      else if(title==='This week')rangeDetail(title,value,series.weeks.at(-1)[3],day);
+      else monthDetail(month);
+    };
     box.append(node('small',title.toUpperCase()),node('strong',value));
     return box;
   }));

@@ -7,8 +7,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://darzz-visitor-stats.vercel.app; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://darzz-visitor-stats.vercel.app" crossorigin>
 <title>Visitor dashboard · DARZ</title>
-<link rel="stylesheet" href="/admin/panel.css?v=3">
-<script defer src="/admin/panel.js?v=3"></script></head>
+<link rel="stylesheet" href="/admin/panel.css?v=4">
+<script defer src="/admin/panel.js?v=4"></script></head>
 <body>
 <header><a href="/">DARZ<span>.</span></a><small>PRIVATE ANALYTICS</small></header>
 <main>
@@ -22,7 +22,7 @@
 </form>
 <section hidden id="dashboard">
 <div class="line"><h1>Traffic overview</h1><div class="tools"><button id="reload">Refresh</button><button class="alt" id="exit">Sign out</button></div></div>
-<p>India time · A new tab or a 30-minute gap between page loads starts a visit.</p>
+<p>Tap a total or chart bar to explore visits in India time. A new tab or a 30-minute gap between page loads starts a visit.</p>
 <div class="grid" id="totals"></div>
 <p id="coverage"></p>
 <div class="card"><h2>Last 7 days</h2><div class="chart" id="days"></div></div>
@@ -40,4 +40,11 @@
 <label for="repeat">Confirm new password</label><input type="password" id="repeat" autocomplete="new-password" required maxlength="128">
 <button>Save and sign out</button></form></details>
 </section>
+<dialog id="inspector" aria-labelledby="detailTitle">
+<div class="line"><small>VISIT DETAILS / IST</small><button class="alt" id="dismiss">Close</button></div>
+<button id="previous" hidden>‹ Back</button>
+<h2 tabindex="-1" id="detailTitle"></h2>
+<strong id="detailCount"></strong><p id="detailNote"></p>
+<div id="breakdown"></div>
+</dialog>
 </main></body></html>
