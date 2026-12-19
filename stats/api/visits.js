@@ -33,6 +33,12 @@ async function update(path, change) {
   }
 }
 const origins = new Set(['https://darzz.in','https://www.darzz.in','https://warismukhtar.onrender.com']);
+function recent(data) {
+  const now=new Date(Date.now()+19800000);
+  const start=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-11,1)).toISOString().slice(0,7);
+  for (const key of Object.keys(data)) if(key<start) delete data[key];
+  return data;
+}
 const authFile='security.json', countFile='visits.json';
 const ok = (a,t) => a.expires>Date.now() && typeof t==='string' && digest(t)===a.session;
 const denied = {skip:true,status:401};
@@ -62,7 +68,7 @@ export default async function handler(req,res) {
         const m=data[month]??={total:0,hours:{},countries:{},devices:{}};
         m.total++;
         for (const [group,key] of [[m.hours,hour],[m.countries,country],[m.devices,device]]) group[key]=(group[key]||0)+1;
-        for(const old of Object.keys(data).sort().slice(0,-12)) delete data[old];
+        recent(data);
         return {};
       });
       return res.status(204).end();
@@ -71,7 +77,7 @@ export default async function handler(req,res) {
     const {action,password,token}=req.body||{};
     if (action==='stats') {
       if (!ok((await read(authFile)).data,token)) return res.status(401).end();
-      return res.json((await read(countFile)).data);
+      return res.json(recent((await read(countFile)).data));
     }
     if (!['login','change','logout'].includes(action)) return res.status(400).end();
     if(action!=='logout' && (typeof password!=='string'||password.length>128||!password||(action==='change'&&password.length<12))) return res.status(400).end();

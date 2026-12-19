@@ -7,7 +7,8 @@ const put=async (p,stream,opt)=>{
   if(db.get(p)?.blob.etag!==opt.ifMatch)throw new Error('etag mismatch');
   db.set(p,{stream,blob:{etag:Math.random().toString()}});
 };`);
-const mod=await import('data:text/javascript;base64,'+Buffer.from(code+'\nexport {hash};').toString('base64'));
+const mod=await import('data:text/javascript;base64,'+Buffer.from(code+'\nexport {hash,recent};').toString('base64'));
+assert.deepEqual(mod.recent({'2001-01':{}}),{});
 process.env.INITIAL_HASH=await mod.hash('test-pass');
 async function send(body,origin='https://darzz.in'){
  let res={code:200,setHeader(){},status(n){this.code=n;return this},json(x){this.data=x},end(){}};
