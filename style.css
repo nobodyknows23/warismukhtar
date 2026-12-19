@@ -30,7 +30,7 @@
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
     background: var(--bg-primary);
     color: var(--text-primary);
     line-height: 1.7;
@@ -494,7 +494,8 @@ h1 { font-size: clamp(2rem, 5.15vw, 4.45rem); letter-spacing: -.055em; margin-bo
 h1.typing .brand-dot { display: none; }
 h1.typing::after { content: ""; display: inline-block; width: .045em; height: .88em; vertical-align: -.04em; background: var(--accent-primary); }
 .summary { line-height: 1.7; max-width: 47ch; }
-.social-links i { color: var(--accent-primary); font-size: 1.1rem; }
+.icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; flex: none; }
+.social-links .icon { color: var(--accent-primary); font-size: 1.1rem; }
 .studio { position: relative; border-radius: 8% / 9%; overflow: hidden; box-shadow: 0 30px 65px #0009; isolation: isolate; }
 .studio video { display: block; width: 100%; aspect-ratio: 8/7; object-fit: cover; }
 #motion { position: absolute; right: .8rem; bottom: .8rem; background: #0b0906d9; color: #fff2d9; border: 1px solid #fff3; border-radius: 2rem; padding: .6rem 1rem; min-height: 44px; cursor: pointer; }

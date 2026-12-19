@@ -30,7 +30,11 @@ document.addEventListener('keydown', event => {
         links[next % links.length].focus();
     }
 });
-compact.addEventListener('change', () => setMenu(false));
+function watchMedia(query, listener) {
+    if (query.addEventListener) query.addEventListener('change', listener);
+    else query.addListener(listener);
+}
+watchMedia(compact, () => setMenu(false));
 window.addEventListener('hashchange', () => setMenu(false));
 
 // Native anchors handle history, deep links and scrolling.
@@ -78,7 +82,12 @@ if (titleText && film && control) {
         control.hidden = true;
     });
     control.hidden = false;
-    control.addEventListener('click', () => film.paused ? playFilm() : film.pause());
+    let userControlled = false;
+    control.addEventListener('click', () => {
+        userControlled = true;
+        if (film.paused) playFilm();
+        else film.pause();
+    });
     if (!reducedMotion.matches) {
         let letters = 1;
         titleText.parentElement.classList.add('typing');
@@ -87,9 +96,17 @@ if (titleText && film && control) {
             titleText.textContent = fullName.slice(0, ++letters);
             if (letters >= fullName.length) stopTyping();
         }, 95);
-        if (!navigator.connection?.saveData) playFilm();
+        const network = navigator.connection;
+        const limited = network && (network.saveData || /^(slow-2g|2g|3g)$/.test(network.effectiveType));
+        control.textContent = 'Play';
+        if (!limited) {
+            // Give the heading and poster a chance to paint before fetching video.
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+                if (!reducedMotion.matches && !userControlled) playFilm();
+            }));
+        }
     }
-    reducedMotion.addEventListener('change', () => {
+    watchMedia(reducedMotion, () => {
         if (reducedMotion.matches) {
             stopTyping();
             film.pause();
