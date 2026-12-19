@@ -7,8 +7,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://darzz-visitor-stats.vercel.app; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://darzz-visitor-stats.vercel.app" crossorigin>
 <title>Visitor dashboard · DARZ</title>
-<link rel="stylesheet" href="/admin/panel.css?v=4">
-<script defer src="/admin/panel.js?v=4"></script></head>
+<link rel="stylesheet" href="/admin/panel.css?v=5">
+<script defer src="/admin/panel.js?v=5"></script></head>
 <body>
 <header><a href="/">DARZ<span>.</span></a><small>PRIVATE ANALYTICS</small></header>
 <main>
@@ -22,29 +22,15 @@
 </form>
 <section hidden id="dashboard">
 <div class="line"><h1>Traffic overview</h1><div class="tools"><button id="reload">Refresh</button><button class="alt" id="exit">Sign out</button></div></div>
-<p>Tap a total or chart bar to explore visits in India time. A new tab or a 30-minute gap between page loads starts a visit.</p>
-<div class="grid" id="totals"></div>
+<div id="totals"></div>
+<section class="card"><h2>Hourly visits <small>Today · IST</small></h2><div class="chart" id="hours"></div></section>
+<section class="card"><h2>Weekly visits <small>Week starting Monday</small></h2><div class="chart" id="weeks"></div></section>
+<section class="card"><h2>Monthly visits <small>Last 12 months</small></h2><div class="chart" id="months"></div></section>
 <p id="coverage"></p>
-<div class="card"><h2>Last 7 days</h2><div class="chart" id="days"></div></div>
-<div class="card"><div class="line"><h2>Hourly visits</h2><input aria-label="Day" type="date" id="day"></div><div class="chart" id="hours"></div><p id="hourNote"></p></div>
-<div class="card"><h2>Weekly visits</h2><p>Week starting Monday · current week in progress</p><div class="chart" id="weeks"></div></div>
-<div class="card"><h2>Last 12 months</h2><div class="chart" id="months"></div></div>
-<div class="line"><h2>Visit details</h2><select id="period" aria-label="Breakdown month"></select></div>
-<div class="grid"><article class="card"><h3>Devices</h3><div id="devices"></div></article><article class="card"><h3>Countries · estimated</h3><div id="countries"></div></article></div>
-<article class="card"><h3>Regions · estimated</h3>
-<p>Only regions with at least five visits in the selected month appear here. Mobile networks and VPNs can affect location estimates.</p>
-<div id="regions"></div></article>
 <details class="card"><summary>Change password</summary>
 <form id="change"><label for="newpass">New password · 12 characters minimum</label>
 <input type="password" autocomplete="new-password" id="newpass" minlength="12" maxlength="128" required>
 <label for="repeat">Confirm new password</label><input type="password" id="repeat" autocomplete="new-password" required maxlength="128">
 <button>Save and sign out</button></form></details>
 </section>
-<dialog id="inspector" aria-labelledby="detailTitle">
-<div class="line"><small>VISIT DETAILS / IST</small><button class="alt" id="dismiss">Close</button></div>
-<button id="previous" hidden>‹ Back</button>
-<h2 tabindex="-1" id="detailTitle"></h2>
-<strong id="detailCount"></strong><p id="detailNote"></p>
-<div id="breakdown"></div>
-</dialog>
 </main></body></html>

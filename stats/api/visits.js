@@ -52,8 +52,8 @@ async function report() {
   const data=(await read(countFile)).data;
   const summary=totals(data);
   delete data.summary;
-  for (const month of Object.values(recent(data))) {
-    month.regions=Object.fromEntries(Object.entries(month.regions||{}).filter(([,n])=>n>=5));
+  for (const [key,{total,hours}] of Object.entries(recent(data))) {
+    data[key]={total,hours};
   }
   return {months:data,summary,now:Date.now()};
 }
@@ -79,31 +79,15 @@ export default async function handler(req,res) {
       if (/bot|spider|crawler|preview/i.test(req.headers['user-agent']||'')) return res.status(204).end();
       const iso = new Date(Date.now()+19800000).toISOString();
       const month = iso.slice(0,7), hour=iso.slice(0,13);
-      const code=req.headers['x-vercel-ip-country'];
-      const country=/^[A-Z]{2}$/.test(code||'')?code:'Unknown';
-      const region=req.headers['x-vercel-ip-country-region'];
-      const area=country!=='Unknown' && typeof region==='string' && /^[A-Z0-9]{1,3}$/.test(region)
-        ? country+'-'+region : null;
-      const ua=req.headers['user-agent']||'';
-      const device=/iPad|Tablet|Android(?!.*Mobile)/i.test(ua)?'Tablet':/Mobile|iPhone/i.test(ua)?'Mobile':'Desktop';
       await update(countFile, data=>{
         const summary=data.summary=totals(data);
         summary.firstHour??=hour;
         summary.visits++;
         if(req.body!=='visit') summary.browserStart??=hour;
         if(req.body==='first') summary.browsers++;
-        const m=data[month]??={total:0,hours:{},countries:{},devices:{}};
+        const m=data[month]??={total:0,hours:{}};
         m.total++;
-        // Sparse minute counts only, with no link to devices, IPs or countries.
-        m.minutes??={};
-        const bucket=m.minutes[hour]??={};
-        const minute=iso.slice(14,16);
-        bucket[minute]=(bucket[minute]||0)+1;
-        if (area) {
-          m.regions ??= {};
-          m.regions[area]=(m.regions[area]||0)+1;
-        }
-        for (const [group,key] of [[m.hours,hour],[m.countries,country],[m.devices,device]]) group[key]=(group[key]||0)+1;
+        m.hours[hour]=(m.hours[hour]||0)+1;
         recent(data);
         return {};
       });
